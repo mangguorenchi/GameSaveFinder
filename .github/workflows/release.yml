@@ -46,15 +46,18 @@ jobs:
             -lz -lcomctl32 -ldwmapi -luxtheme -lole32 -lshell32 -lcomdlg32 -luuid -lgdi32 -luser32 -ladvapi32 -lpthread
           ls -lh SaveFinder.exe
 
-      - name: Verify pure Windows DLL imports & ZIP self-test
+      - name: Verify pure Windows DLL imports
+        shell: msys2 {0}
+        run: |
+          objdump -p SaveFinder.exe | grep "DLL Name:"
+          if objdump -p SaveFinder.exe | grep -iE "libstdc\+\+|libgcc|libwinpthread|zlib"; then
+            echo "ERROR: Unexpected non-system DLL dependency detected!"
+            exit 1
+          fi
+
+      - name: Run ZIP backup & restore self-test
         shell: pwsh
         run: |
-          $dlls = C:\msys64\mingw64\bin\objdump.exe -p SaveFinder.exe | Select-String "DLL Name:"
-          $dlls | ForEach-Object { Write-Host $_.Line }
-          if ($dlls | Select-String -Pattern "libstdc\+\+|libgcc|libwinpthread|zlib") {
-            Write-Error "Unexpected non-system DLL dependency detected!"
-            exit 1
-          }
           $zdir = Join-Path $env:RUNNER_TEMP "sf_ziptest"
           cmd.exe /c ".\SaveFinder.exe --test-zip=$zdir"
           if ($LASTEXITCODE -ne 0) {

@@ -1,0 +1,6 @@
+build/
+tools/manifest.yaml
+*.o
+*.tmp.md
+*.exe
+progress.md

@@ -7,9 +7,6 @@
 A lightweight, portable single-EXE Windows utility for locating and managing PC game save folders. Zero installation, zero dependencies, and fully usable offline—click any detected game to jump straight to its save directory in Windows Explorer.
 
 - [Download](#-download): Grab the standalone `SaveFinder.exe` from Releases
-- [Features](#-features): Key capabilities at a glance
-- [Preview](#-preview): Dark native UI screenshot
-- [Usage](#-usage): Quick controls and shortcuts
 - [Issues](https://github.com/mangguorenchi/GameSaveFinder/issues): Report missing games or suggestions
 
 ---
